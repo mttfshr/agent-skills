@@ -35,6 +35,10 @@ the default is clamp was probably that case.
   - `"mirror"`: mirrors on **x only**. On y it read as WRAP (coordinates below
     0; above 1 not probed). Cause unknown. Mirror y by hand:
     `v_m = 1.0 - abs(1.0 - mod(abs(v), 2.0))`.
+    Bench 2026-11-25 (`f_crossover` probe, pix-to-pix input): x mirrors below 0
+    and above 1; y reads WRAP on both sides. The hand reflection above, followed
+    by `boundmode="clamp"`, reproduced a symmetric reflection on both axes and
+    both sides with error 0.0 (use it for any mirror edge).
   - An unknown value (`"bogus"`) compiles silently and behaves as the
     default. A typo gives no error.
 - **`nearest()` at a literal coordinate returned an interpolated value**
