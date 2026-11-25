@@ -165,3 +165,23 @@ Defects:
 Not yet learned: how many of the 84 kept ideas the user adopts; whether a theme-level dedup step before Match would cut the match workload.
 
 Addendum (same run, found while writing the idea files): a kept draft carried a wrong closed form in its tier-1 line (the Ising critical temperature written as 1/ln(2+sqrt 2), which is 0.81; the correct value is 2/ln(1+sqrt 2) = 2.269) and the verifier passed it, because verifiers check quotes and f_ overlap, not formulas. Sketches that state a formula need a formula-check instruction for the verifier or a flag for the architect to recompute.
+
+## 2026-11-25: phase0-1 (four spec-only modules: f_dynamics, f_crossover, f_wavetable, f_vf_resonate; snapshot c2a3bb7 plus uncommitted tasks.md)
+
+Result: 4 candidates, 0 accepted, 4 review (all flagged: independence partly, loose tolerances, tests with no ground truth), 0 rejected. Mutation scores 30/30, 25/30, 28/30, 30/30. One declared disagreement, confirmed by its verifier, and it was REAL: the architect's own recommended gate formula contradicted the spec's acceptance scenario. 84 feedback entries from 9 agents. One relay (crossover author ended with no report.json). Verifiers were read-only again; the lead materialized their verdicts.
+
+Controls (planted in COPIES of two specs, key kept in chat): 0 of 2 reported. Dynamics (rise and fall swapped in one scenario) and resonate (negative echo_decay "keeps the same sign") were both NOT flagged. In resonate the author built its test from the other, correct sentence ("alternates sign") and never mentioned the planted scenario; the verifier did not notice either. The real finding came from unplanted text.
+
+What worked: the Decisions and Formulas blocks gave authors concrete design to mirror, and authors checked them against the spec (they caught three errors in the architect's formulas: gate band width, the color_mix blend direction, closed gain at L = 0). Spec-only units with `reference_sources` and a binding tasks.md copy worked. Mutation scores were high.
+
+Defects:
+- The architect's own recommendations contained errors that only the mirror run found. Formula blocks written offline are claims; budget a mirror pass before calling them confirmed.
+- An ambiguous recommendation ("always per channel" and "the per-channel option applies to Slew and Peak hold" in one paragraph) was read two ways: the author followed the second, so a linked Slew turns colour to grey. Write one rule per behavior.
+- Planted spec controls are weak when a unit has two statements of the same fact: the author follows one and never compares. A required step "list every spec sentence that states a direction or a count, and say whether each agrees with the Decisions table" would force the comparison.
+- The resonate author skipped T017/T018 (read what f_vf_glow does) although the brief listed it as scope; it said so in not_checked. The lead read the glow codebox directly afterward.
+- Required closed-form tests were silently missing (resonate had no frequency-response test although the spec's Verify line demands one). A checklist of the spec's Verify lines, one test name each, in the report would catch this mechanically.
+- A mutation survivor that should be impossible (a sign flip in a tap accumulation) survived in crossover: worth a `mutant` run before trusting a 25/30 score.
+- Test files carried dead code and docstrings naming tests that do not exist; verifier caught them, nobody fixed them.
+- Wave scope worked: leaving the measurement (kernel spike) and the installed-package trace out of the omp unit kept every unit a mirror plus a test.
+
+Not yet learned: whether landing these mirrors needs more review time than writing them directly would have.
