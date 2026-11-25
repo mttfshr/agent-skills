@@ -36,7 +36,8 @@ Each rule points to the numbered convention with the evidence.
 7. **The bench has 8 chain slots;** request `chain=8`, not more. (9)
 8. **Never delete another module's bench file;** report the conflict to the parent. (6, Layout)
 9. **Run the module contract bench before calling a builder change done:** the codebox
-   bench cannot see the shipped patcher. (last section)
+   bench cannot see the shipped patcher. It is scoped by default to the modules with
+   uncommitted changes; ask for more explicitly. (last section)
 
 ## Conventions the harness has (verified 2026-10-17)
 
@@ -145,3 +146,15 @@ patchers as Max does. A module can be 30/30 green on its own bench and still shi
 found" + "type is not a sampler" on load, then the module passthroughs its first texture
 irrespective of any dial). Run `tests/contracts/bench_modules.py` before declaring any builder-touching
 change done.
+
+**Scope (f_ repo, 2026-11-25, Matt):** `tests/bench.sh -q tests/contracts/bench_modules.py` runs only the
+modules with uncommitted changes (a `package/patchers/<m>.maxpat` or anything under `src/<m>/` in
+`git status`); with none changed nothing runs. `BENCH_MODULES=f_a,f_b` names modules (older `bench.sh`
+cleared it), `--all-modules` or `BENCH_MODULES=all` runs every module. A run with no file named and
+`--all` still cover every module, so use one of those before a release. A scoped run records only its own
+modules as green. Without a scope the whole-library run also shows other modules' known failures
+(the audio modules' `gen~` errors), which are noise for the module in hand.
+
+**A module that follows the render size** (`render_dim`, `@adapt 0`) needs an `INPUT_SIZE` entry in
+`bench_modules.py` (the render size, 640), or its bypass frames fail the size check against the 64 x 64
+input: `(640, 640, 4)` against `(64, 64, 4)`.
