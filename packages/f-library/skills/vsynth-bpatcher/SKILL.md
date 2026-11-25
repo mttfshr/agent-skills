@@ -10,8 +10,10 @@ description: >-
   especially on these symptoms: a module that renders nothing or flips white/black when unconnected;
   bypass that leaves outlet 2 flipped or wrong; "name X_pix already in use" with two instances;
   "patchcord source not found" or "type is not a sampler" on load; a hand edit in Max lost on rebuild;
-  a full -1 field from an empty vecfield inlet. For the code inside the pix see jit-gen-codebox; for
-  .maxpat JSON text see maxpat-json-authoring.
+  a full -1 field from an empty vecfield inlet. Also load it before designing any control-signal
+  module (LFO, envelope, clock, trigger, follower, analysis scalar) or one that touches audio or
+  DSP: references/signal-model.md. For the code inside the pix see jit-gen-codebox; for .maxpat
+  JSON text see maxpat-json-authoring.
 ---
 
 # Vsynth Bpatcher Skill
@@ -37,6 +39,7 @@ Patchers are generated from `src/<module>/definition.py` by `build/build_patcher
 10. **Add to the menu in `src/f_modules/menu.py` and regenerate;** never hand-edit `f_modules.maxpat` or `f_addmod.js`. (f-modules-menu.md)
 11. **Relaunch Max before looking at a new patcher, JS or media file.** (project-layout.md)
 12. **After changing a shipped bpatcher,** run the offline contract test and the module contract bench (ask first). (Codebox Writing Workflow)
+13. **A control signal is a texture; a video-only patch has DSP off.** Before building a scalar, envelope, clock, trigger or follower module, read `references/signal-model.md` (which texture modules already process a 1x1 control texture, what accepts a `bang`, frame-counted time, who starts DSP). Read the installed Vsynth package, not a project copy.
 
 ## Reference files
 
@@ -51,6 +54,7 @@ Read the one the task needs; SKILL.md has the workflow and the core structure.
 | `references/f-modules-menu.md` | adding a module to the menu, `f_addmod.js`, menu sizes |
 | `references/project-layout.md` | where files live, the `f_vf_` prefix, idea-to-stable lifecycle, Vsynth reference docs |
 | `references/scratch-patches.md` | a scratch patch (only for something that is not a module yet), or "nothing renders at all" |
+| `references/signal-model.md` | an LFO, envelope, clock, trigger, follower or analysis-scalar module; anything that outputs or conditions a control value; anything near audio or DSP; reading Vsynth's own patchers |
 
 ---
 

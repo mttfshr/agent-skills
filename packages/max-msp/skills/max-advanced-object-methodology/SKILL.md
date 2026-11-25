@@ -84,6 +84,20 @@ specific question ("how does a control value actually get into a per-bin
 `gen~` inside `pfft~`") — only a worked example answered it, and it was
 never consulted until asked for directly.
 
+### Reading a third-party package's own patchers
+
+When the question is what an installed package's module (a Vsynth `vs_*` abstraction, a
+Packages-folder object) actually does, open its `.maxpat` rather than trusting a doc row,
+a module name or a "—" in an inventory. A `.maxpat` is JSON: print each box's `text`, its
+comments and codebox `code`, recursing into any box that has a `patcher`; then list the
+`patchline` source and destination ids to see what feeds what (for example, what drives a
+`dac~`). Use the **installed** package, not a project folder's copy, which can be old or
+incomplete. Findings from one such pass (2026-11-24, Vsynth): a module labeled
+"attack/release" had one coefficient; a module assumed to be a follower was a one-shot
+generator; a module called "tempo/time sync" was a ratio table with no tempo; two modules
+started DSP on `loadbang` that the render module never did. Record what you read as read
+offline, and what you inferred from object names as inferred.
+
 ## 2. Build the smallest possible verified increment before adding complexity
 
 Do not architect a full multi-hundred-line integration (control chain +

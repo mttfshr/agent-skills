@@ -13,7 +13,9 @@ Systematic analysis of Vsynth internals is documented in the f_ repo:
   vocabulary.md         — named abstractions, sends/receives, conventions
 ```
 
-Consult these before designing a new f_ patch: capability map (what Vsynth already provides), pattern library (how Kevin solves common problems), vocabulary (what specific terms and objects mean).
+Consult these before designing a new f_ patch: capability map (what Vsynth already provides), pattern library (how Kevin solves common problems), vocabulary (what specific terms and objects mean). The inventory's "Control signals in Vsynth" section maps audio and modular tools to Vsynth modules.
+
+Where the docs are silent or a row says "—", read the installed package (`~/Documents/Max 9/Packages/Vsynth/patchers/`), not the per-project copies in the `vsynth` repo folders; see `signal-model.md`. Write what you read back into `docs/vsynth-reference/` with the date and "offline" or "live".
 
 ---
 
