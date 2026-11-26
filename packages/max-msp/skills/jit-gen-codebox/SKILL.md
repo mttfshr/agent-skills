@@ -203,6 +203,16 @@ nice name (but see the attribute collision in `references/pix-object.md`).
 
 - **Coordinate operators as variables** (`cell`, `in`, `norm`, `snorm`,
   `dim`): undefined/zero output. Use `cell_idx`, `band_idx`.
+  - **A Param named `norm` is not always black** (f_crossover, 2026-11-26,
+    seen live by Matt): `Param norm(0.0)` plus `switch(norm >= 0.5, 0.5, 0.0)`
+    compiled and ran, but `norm` still meant the pixel coordinate, so the
+    "constant" was 0 on the left half of the frame and 0.5 on the right (a
+    half-and-half image in the outlet). Symptom to recognize: a control whose
+    effect splits the frame at x = 0.5. Fix: rename the Param (`norm_on`); the
+    UI label can stay "Norm". The same applies to any Param that shares a
+    coordinate-global name (`snorm`, `dim`). A bench test of a Param's effect
+    should check min and max over the whole frame, not one mean or one max, or
+    a half-frame effect passes.
 - **`inN`-shaped variables** (`in0`, `in1`...`in7`) — *root cause
   unverified*, but a real solid-black repro (2026-07-08) in a codebox with
   no texture inlets. Suspected: any `in`+digits token is parsed as an inlet
