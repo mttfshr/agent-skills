@@ -2,18 +2,15 @@
 name: vsynth-bpatcher
 description: >-
   Conventions for building and changing f_ modules, the Vsynth bpatchers in package/patchers/ built
-  from each module's definition.py by build/build_patcher.py. Use this skill whenever creating a
-  module, changing a shipped patcher or its definition.py, choosing an archetype (processor or
-  dual-mode generator), adding a texture inlet, wiring params, dials or bypass, naming a control,
-  laying out or evaluating a panel (dial vs numbox, widget roles), adding a module to the f_modules menu, fixing drift, or making a scratch patch in Vsynth, even if
-  the user only says "new module", "add a dial", "wire this up" or "rebuild f_name". Load it
-  especially on these symptoms: a module that renders nothing or flips white/black when unconnected;
-  bypass that leaves outlet 2 flipped or wrong; "name X_pix already in use" with two instances;
-  "patchcord source not found" or "type is not a sampler" on load; a hand edit in Max lost on rebuild;
-  a full -1 field from an empty vecfield inlet. Also load it before designing any control-signal
-  module (LFO, envelope, clock, trigger, follower, analysis scalar) or one that touches audio or
-  DSP: references/signal-model.md. For the code inside the pix see jit-gen-codebox; for .maxpat
-  JSON text see maxpat-json-authoring.
+  from each module's definition.py by build/build_patcher.py. Use whenever creating a module, changing
+  a shipped patcher or its definition.py, choosing an archetype, adding a texture inlet, wiring
+  params, dials or bypass, naming a control, laying out or evaluating a panel (dial vs numbox, widget
+  roles), adding to the f_modules menu, fixing drift, or making a Vsynth scratch patch. Load it
+  especially on: a module that renders nothing or flips white/black unconnected; bypass that leaves
+  outlet 2 flipped; "name X_pix already in use"; "patchcord source not found" or "type is not a
+  sampler" on load; a hand edit in Max lost on rebuild; a full -1 field from an empty vecfield inlet.
+  Also before designing any control-signal module (LFO, envelope, clock, follower) or one touching
+  audio: references/signal-model.md. Pix code: jit-gen-codebox; .maxpat JSON: maxpat-json-authoring.
 ---
 
 # Vsynth Bpatcher Skill
