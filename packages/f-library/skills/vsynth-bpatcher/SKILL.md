@@ -5,7 +5,7 @@ description: >-
   from each module's definition.py by build/build_patcher.py. Use this skill whenever creating a
   module, changing a shipped patcher or its definition.py, choosing an archetype (processor or
   dual-mode generator), adding a texture inlet, wiring params, dials or bypass, naming a control,
-  adding a module to the f_modules menu, fixing drift, or making a scratch patch in Vsynth, even if
+  laying out or evaluating a panel (dial vs numbox, widget roles), adding a module to the f_modules menu, fixing drift, or making a scratch patch in Vsynth, even if
   the user only says "new module", "add a dial", "wire this up" or "rebuild f_name". Load it
   especially on these symptoms: a module that renders nothing or flips white/black when unconnected;
   bypass that leaves outlet 2 flipped or wrong; "name X_pix already in use" with two instances;
@@ -36,6 +36,7 @@ Patchers are generated from `src/<module>/definition.py` by `build/build_patcher
 7. **Bypass is a passthrough on every outlet,** through `bypass_mode: "param"` and `Param bypass_gate`; native `@bypass` flips outlets 2+. A new param-bypass module extends `BYPASS_EXPECT`. (bypass-and-control.md)
 8. **Two names only for blend roles:** `gain` (effect intensity, unbounded) and `mix` (0-100% numbox, codebox Param `mix_pct`). (parameters-and-ui.md)
 9. **A correctness setting gets no panel slot:** `"ui": False`. (parameters-and-ui.md)
+9a. **Widget roles decide dial versus numbox, for building and for evaluating a layout:** primary = dial, secondary = numbox, companion amounts (`mix_pct`, `gain`, depths) = numbox, few-valued choice = menu, circular = dial, no numbox on the first row. Check every param against them and name the rule behind any exception. (parameters-and-ui.md, "Widget roles and panel layout")
 10. **Add to the menu in `src/f_modules/menu.py` and regenerate;** never hand-edit `f_modules.maxpat` or `f_addmod.js`. (f-modules-menu.md)
 11. **Relaunch Max before looking at a new patcher, JS or media file.** (project-layout.md)
 12. **After changing a shipped bpatcher,** run the offline contract test and the module contract bench (ask first). (Codebox Writing Workflow)
@@ -49,7 +50,7 @@ Read the one the task needs; SKILL.md has the workflow and the core structure.
 |---|---|
 | `references/builder.md` | editing `definition.py`, fixing drift, capture, the edit-view layout, builder keys for hand-built and multi-stage modules |
 | `references/patcher-anatomy.md` | reading or checking a patcher: full signal flow, pix declaration and `@type`, gen subpatcher, codebox skeleton, moduleSize chain, UI styling, `parameters` block |
-| `references/parameters-and-ui.md` | adding or naming a control: attrui, live.dial, live.numbox, `gain`/`mix` and the dry/wet formula, `signal_type` labels and type dots, header toggles, ranges, panel slots |
+| `references/parameters-and-ui.md` | laying out or evaluating a panel (widget roles, dial vs numbox, first row); adding or naming a control: attrui, live.dial, live.numbox, `gain`/`mix` and the dry/wet formula, `signal_type` labels and type dots, header toggles, ranges, panel slots |
 | `references/bypass-and-control.md` | anything about bypass, the bypass jsui, or named control messages and `route_name` |
 | `references/f-modules-menu.md` | adding a module to the menu, `f_addmod.js`, menu sizes |
 | `references/project-layout.md` | where files live, the `f_vf_` prefix, idea-to-stable lifecycle, Vsynth reference docs |
@@ -276,8 +277,8 @@ param_effective = base_param + mod_val * mod_amount;
 - [ ] Codebox `numinlets` matches wired inlets in gen patcher
 - [ ] Bypass: `bypass_mode: "param"` with `Param bypass_gate` mixed to the passthrough on EVERY outlet, and a `BYPASS_EXPECT` entry (`references/bypass-and-control.md`); native `Param bypass` only for a single-outlet module that needs nothing else
 - [ ] `bypass_toggle.js` jsui: `filename` key present, `numoutlets: 1`, wired directly to pix, **`param_connect` absent**
-- [ ] All float params: `live.dial` with `parameter_enable`, `varname`
-- [ ] All integer params: `live.numbox` with same wiring pattern; codebox uses `floor()`
+- [ ] Float params: `live.dial` for primaries, `live.numbox` for secondaries and companion amounts (`parameters-and-ui.md`, widget roles), each with `parameter_enable`, `varname`
+- [ ] Integer params: `live.numbox` (or a menu when about 8 or fewer values) with same wiring pattern; codebox uses `floor()`
 - [ ] All params: `attrui` (with `attr` key) between dial/numbox and pix in0
 - [ ] Title comment and background panel in presentation
 - [ ] `moduleSize.js` chain present

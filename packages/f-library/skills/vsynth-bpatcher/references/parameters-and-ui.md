@@ -251,6 +251,29 @@ Check existing Vsynth patchers before choosing ranges:
 
 Angle codebox mapping: `theta = angle * (PI / 180.0)`
 
+### Widget roles and panel layout (Matt, confirmed 2026-11-22)
+
+Apply these when building a panel AND when evaluating one ("does this layout look right?"): check each param against them
+and name the rule any exception breaks. Soft defaults, not laws; an exception is fine when layout, readout or control type
+calls for one, but say so. Full wording and evidence: `ideas/ui_design_concepts.md` ("Rules Matt has confirmed") and
+`.specify/ui_primary_params/spec.md` in the f_ repo.
+
+1. **Role.** A **primary** param sets the character of the effect (it changes what the effect *is*, it is reached for live,
+   or other params depend on it): a `live.dial`. A **secondary** param scales, tunes or is set once: a `live.numbox`
+   (`"widget": "numbox"` in `definition.py`). A module usually has 0 to 5 primaries; none or more than 6 is a finding.
+2. **Soft typing, applied first.** (a) A discrete choice with about 8 or fewer values is a menu or stepper; a large int
+   (an index: `seed`, `taps`) is a numbox. (b) Companion amounts are numboxes: `mix_pct`, `gain` (even when primary),
+   mod depths (`*_mod`, `*_m`, `*_amt`). (c) Circular quantities are dials: angle, rotation, hue. Everything else follows
+   rule 1. A group of one kind (an HSL triple, a per-plate column) may share one widget.
+3. **Spatial.** Numboxes generally do not go on the first row: the dial row comes first, so the panel's character reads
+   before its refinement. Order the `params` list so primaries come first; the builder's grid follows list order.
+4. **Scope.** New panels, and modules with no substantive layout work yet. A module with a rect-moving `overrides` block,
+   hidden controls, a back panel or `columns` is left alone; when in doubt, leave it.
+5. **Not every param earns a slot** (next section).
+
+Evaluating a layout: list each param with its role and widget, the rule that decides it, and any mismatch. A mode-dependent
+param (used by only some modes) is not covered by these rules; say so rather than inventing one.
+
 ### Not every parameter earns a panel slot
 
 A panel slot is for a **performable lever** — something with expressive range that
