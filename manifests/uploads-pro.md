@@ -7,7 +7,7 @@ Written by `scripts/upload-check.sh stamp --account pro`, run AFTER uploading. D
 |---|---|---|---|
 | `amend-constitution-workflow` | 54837454d3fa | 124 | 2026-11-22 |
 | `analyze-consistency-workflow` | b45b4660b89a | 435 | 2026-11-22 |
-| `bench-test-authoring` | 3891d7fedda4 | 147 | 2026-11-22 |
+| `bench-test-authoring` | 3891d7fedda4 | 160 | 2026-11-22 |
 | `brownfield-analysis` | 7809e490d11a | 872 | 2026-11-22 |
 | `clarify-spec-workflow` | 6fd5d90fe762 | 368 | 2026-11-22 |
 | `coding-assessment-artifacts` | ad082b5559eb | 444 | 2026-11-22 |
@@ -18,7 +18,7 @@ Written by `scripts/upload-check.sh stamp --account pro`, run AFTER uploading. D
 | `gtd-project-planner` | df268a176753 | 248 | 2026-11-22 |
 | `implement-workflow` | 4913d1ebf305 | 353 | 2026-11-22 |
 | `jit-gen-codebox` | 4fcf42cfd90c | 370 | 2026-11-22 |
-| `max-advanced-object-methodology` | afbfcecf9f2d | 148 | 2026-11-22 |
+| `max-advanced-object-methodology` | afbfcecf9f2d | 162 | 2026-11-22 |
 | `max-patch-notation` | 252f0195948b | 201 | 2026-11-22 |
 | `maxpat-json-authoring` | bdfe0e8b36e7 | 189 | 2026-11-22 |
 | `module-preflight` | bba36c2c7b6d | 133 | 2026-11-22 |
@@ -31,4 +31,4 @@ Written by `scripts/upload-check.sh stamp --account pro`, run AFTER uploading. D
 | `systematic-debugging` | f5ea3c38a2e8 | 149 | 2026-11-22 |
 | `tasks-generator-workflow` | 967d4cdc8694 | 380 | 2026-11-22 |
 | `verification-before-completion` | 1d0cded8b9aa | 73 | 2026-11-22 |
-| `vsynth-bpatcher` | 997a31270e32 | 295 | 2026-11-22 |
+| `vsynth-bpatcher` | 97d4eb931a22 | 297 | 2026-11-25 |
