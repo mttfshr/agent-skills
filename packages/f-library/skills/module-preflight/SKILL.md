@@ -29,7 +29,7 @@ includes the helpfile-fit check that was a one-off script in 2026.
 **This is a per-module gate, not the packaging-readiness project.**
 Library-wide release readiness (license, icon, Package Manager submission)
 lives in `.specify/packaging/tasks.md` -- separate and mostly the maintainer's own
-calls (asking Kevin, picking an icon). This skill is "is this one module
+calls (license wording, picking an icon). This skill is "is this one module
 actually finished," which that project assumes as a precondition.
 
 ## Quick rules
