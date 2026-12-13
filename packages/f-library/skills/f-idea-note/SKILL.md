@@ -40,10 +40,17 @@ count. What matters is what you carry forward.
 ## Shape
 
 ```markdown
+---
+theme: <one theme key>
+status: <concept | research | building | built | parked | superseded | process>
+checked: <YYYY-MM-DD>
+summary: <one line, about 25 words: what it is and where it stands>
+tags: <optional, comma-separated>
+---
+
 # <Name or question>
 
-_Status: <concept | research | open question | decided | superseded>. <Date>, <who>: why this came up.
-What was done: read offline, run, seen live. What was not._
+_History: <Date>, <who>: why this came up. What was done: read offline, run, seen live. What was not._
 
 ## Question            (when the note answers one)
 ## Answer / Gist       the short version first, with how sure you are
@@ -54,11 +61,43 @@ What was done: read offline, run, seen live. What was not._
   checked>. Took: <idea | formula | constants | structure | code | nothing>.
 ```
 
-Only the status line and `Sources` are required. Add headings the thread needs and drop the rest.
+Only the header and `Sources` are required (`tags` is optional). Add headings the thread needs and drop the rest.
 With no outside source, write "none consulted". The line format is defined in `docs/provenance.md`,
 "Recording sources"; if the two differ, that file wins. Vsynth and Jitter Tools files count as sources.
 
 For a captured conversation, record the options set aside and why, not only the winner.
+
+## The header
+
+The header is the only statement of a note's current state. Keep it true when the note changes.
+
+- `theme`: exactly one, the `ideas/INDEX.md` section the note belongs under, as a short key
+  (`audio`). Use the key other notes in that section already use; for a new one, lowercase and hyphens.
+- `status`: `concept` (nothing done), `research` (analysis, not a module proposal), `building`
+  (specced or built in part, or built and not yet confirmed), `built` (confirmed), `parked`,
+  `superseded` (replaced or answered elsewhere), `process` (tooling or convention). An open question
+  is `concept` or `research`.
+- `checked`: the date someone last compared `status` with the evidence. Do not move it for an
+  unrelated edit. It does not mean anything was run or seen in Max; say that in `summary` when it matters.
+- `summary`: one line, plain text, no line breaks. Task IDs and open-question numbers belong in the body.
+- `tags`: most tags are assigned by the rules in `.specify/dashboard_tags.toml`. Add this line only
+  for what the rules miss, using tags defined there; define a new one in that file first.
+
+Do not add a related-notes field: naming another note's filename in the text is the link.
+
+## Migrating an existing note
+
+Only when asked, one theme at a time.
+
+1. Read the whole note, its `INDEX.md` entry, and the records that show its state (`.specify/gates.md`,
+   the module's `tasks.md`). Where they disagree, use the best-sourced one and tell the person.
+2. Add the header. Move nothing else and do not rewrite the body.
+3. Make sure anything the index entry says that the note lacks is added to the note, and list it in
+   the reply.
+4. Relabel an old `_Status:` or `**Status:**` line as dated `History:`, keeping its words. Do this only
+   if `build/generate_dashboard.py` reads headers; while it still reads status lines, leave them and
+   say so.
+5. Report each status that differs from the index.
 
 ## While it is being written
 
@@ -68,6 +107,8 @@ For a captured conversation, record the options set aside and why, not only the 
 
 ## Finishing
 
-Add or update the note's entry in `ideas/INDEX.md` (status shorthand is defined at its top). If the thread is ready to
+If `build/generate_ideas_index.py` exists, run it (`build/py.sh build/generate_ideas_index.py`) and do not
+edit `ideas/INDEX.md` by hand. Until it does, add or update the note's entry there to match the header
+(status shorthand is defined at its top). If the thread is ready to
 become a spec, say so in the reply and leave the spec to `specify-workflow`; the `Sources` list
 carries into it.
