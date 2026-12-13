@@ -47,6 +47,7 @@ checked: <YYYY-MM-DD>
 summary: <one line, about 25 words: what it is and where it stands>
 tags: <optional, comma-separated>
 axes: <optional, comma-separated>
+needs: <optional, comma-separated>
 ---
 
 # <Name or question>
@@ -62,7 +63,7 @@ _History: <Date>, <who>: why this came up. What was done: read offline, run, see
   checked>. Took: <idea | formula | constants | structure | code | nothing>.
 ```
 
-Only the header and `Sources` are required (`tags` and `axes` are optional). Add headings the thread needs and drop the rest.
+Only the header and `Sources` are required (`tags`, `axes` and `needs` are optional). Add headings the thread needs and drop the rest.
 With no outside source, write "none consulted". The line format is defined in `docs/provenance.md`,
 "Recording sources"; if the two differ, that file wins. Vsynth and Jitter Tools files count as sources.
 
@@ -91,6 +92,10 @@ The header is the only statement of a note's current state. Keep it true when th
   without a value as not applicable (process notes, surveys, control and audio form). The list
   is `AXES` in `build/ideas_header.py`. For a module with no headed note, placements are in
   `.specify/axis_placements.toml`.
+- `needs`: what has to happen before this can go ahead: a row ID from `.specify/gates.md`, or the name of
+  another note or module (no `.md`). Only a real block, not a related idea or a nice-to-have; most notes
+  have none. State each relationship once, on the blocked note: "unblocks" is worked out from it. Remove
+  it when the block clears.
 
 Do not add a related-notes field: naming another note's filename in the text is the link.
 
