@@ -98,6 +98,12 @@ generator; a module called "tempo/time sync" was a ratio table with no tempo; tw
 started DSP on `loadbang` that the render module never did. Record what you read as read
 offline, and what you inferred from object names as inferred.
 
+### Record what a technique came from
+
+When a help patch, example patch or third-party patcher shapes the design, note it in the file
+you are working in: its path, its license if one is stated, and what came across (an idea, a
+wiring structure, constants, code). Use the project's source format if it has one.
+
 ## 2. Build the smallest possible verified increment before adding complexity
 
 Do not architect a full multi-hundred-line integration (control chain +

@@ -78,6 +78,9 @@ Your reply to the user: the gut-check verdict, the paste line, a three-line summ
 - Put the hard rules first and repeat them last.
 - Include one worked example of a finding and one of a non-finding. The non-finding stops padding.
 - Say outright that an empty result is valid.
+- When workers read outside material, require for each finding the URL or path, the license as the
+  page states it (or "none stated") and what the worker actually opened. Carry this into any notes
+  written from the report, in the project's own source format if it has one.
 - Give an exit for doubt (`needs_decision`, `unsure`) so the worker does not guess.
 - Tell workers to report a repeated problem once and list the other places as evidence.
 - Verifiers get the finding and nothing else. Never show them the examiner's reasoning.

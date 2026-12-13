@@ -102,6 +102,12 @@ What unusual or error scenarios exist?
 
 ### Step 6: Write the Spec
 
+**Carry sources into the spec.** Copy the `Sources` list from the idea or research notes behind
+this work, and add anything read while specifying. A technique recalled from training with
+nothing opened is listed as "from model memory, not checked". If nothing was consulted, say so.
+Specify behavior and math, not a source's constants or code structure. If the project has its
+own format for recording sources, use it.
+
 Create `.specify/spec.md` with this structure:
 
 ```markdown
@@ -139,6 +145,12 @@ Create `.specify/spec.md` with this structure:
 ## Edge Cases
 
 [Boundary conditions and error scenarios]
+
+---
+
+## Sources
+
+- [title or name (author), URL or path, date read. License: as stated, or none stated. Took: idea, formula, constants, structure, code or nothing]
 ```
 
 ## Example: Session Management Feature
@@ -239,6 +251,7 @@ Before finalizing spec:
 - [ ] Success criteria are measurable
 - [ ] No HOW (implementation details) in spec
 - [ ] No vague adjectives without metrics
+- [ ] Sources listed, or "none consulted"
 
 ## Output
 
