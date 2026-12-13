@@ -9,8 +9,8 @@ look, and the reviewer cannot do it.
 - **Report-only.** The reviewer edits nothing: no helpfile, doc, README, tasks or spec. Its verdict is
   advisory; Matt decides, and the verdict never ticks a task by itself.
 - **Input, and nothing else:** the helpfile's comment boxes (text only, read from `package/help/f_name.maxhelp`),
-  `docs/f-reference/f_name.md`, the module's `spec.md`, its README Patches row, and the status line in its
-  `tasks.md`. If one is missing, say so under the rule it affects; do not fill the gap from memory.
+  `docs/f-reference/f_name.md`, the module's `spec.md`, its README Patches row, the status line in its
+  `tasks.md`, and its lines in `package/credits.md` and the level table in `docs/provenance.md`. If one is missing, say so under the rule it affects; do not fill the gap from memory.
 - **Quote, don't paraphrase,** the words each finding rests on (keep quotes short), with the file they came
   from. A finding with no quoted source is dropped.
 - **Separate what was read from what was inferred.** The reviewer cannot see Max; anything about how the
@@ -44,6 +44,9 @@ Fail: "See docs/f-reference/f_name.md" alone, or a citation that is a placeholde
 helpfile's references block carries the doc pointer and any real citation the doc has for the technique.
 Concern: the doc has a citation the helpfile omits. Do not judge whether a citation is correct, only whether
 it is present and the same in doc and helpfile.
+Also compare the doc's `## Provenance` section with the helpfile credit line, the `credits.md` lines and the
+level-table row. Fail: a source, author or license one of them states and another contradicts. Concern: one
+names a source the doc's section does not.
 
 **R5. The doc matches the shipped state.**
 Compare `docs/f-reference/f_name.md` with the helpfile text, the README row and the `tasks.md` status:

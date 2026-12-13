@@ -2,7 +2,7 @@
 name: module-preflight
 description: >-
   Per-module readiness checklist for the f_ library: mechanical checks (drift, tests, menu and
-  launcher registration, README row, bypass convention, f-reference doc, helpfile not cropped) and a
+  launcher registration, README row, bypass convention, f-reference doc, provenance records, helpfile not cropped) and a
   judgment gate (does the helpfile say what the module is for). Use this skill whenever asked whether
   an f_ module is ready, done or finished, before moving a module from .specify/ to .specify/stable/,
   before calling a module packaging-ready, or when closing a module's last task, even if the user only
@@ -76,6 +76,7 @@ session rules say to.
 | `doc` | `docs/f-reference/f_name.md` exists (content is Part 2a's job) | write it; it is the upstream of the helpfile |
 | `helpfile` | A helpfile exists, has exactly one embed of the module, and the embed is at least the frame size | resize the embed in the helpfile (`f-helpfile` skill); a missing helpfile is the next task |
 | `content-fit` | Content sits within 1.5 px of the frame | `owed` until someone looks: content past the frame was unexplained in the 2026-11-21 measurement and is not enforced |
+| `provenance` | The doc has a `## Provenance` section, the helpfile links the doc by web address, any `licenses/*.txt` named there or in the codebox exists and is listed in `package/license.md`, and the level table in `docs/provenance.md` has a row. Presence only, no research | condense the `## Sources` notes into the section (`docs/provenance.md`, "Recording sources"); if there are none, write "no source recorded" and let Matt decide whether to trace it |
 | `bypass` | Bypass drives a `bypass_gate` Param, not the native `@bypass` (native is read from the shipped patcher) | set `bypass_mode: "param"` in the definition; the 15 native modules are exempt under `G-bypass-native` until Matt decides |
 | `tests` (`--tests`) | The module's `tests/modules/<name>/test_*.py` plus `test_launch.py` and `test_generate_menu.py` | fix the failure the line quotes; the log path is in `[source]` |
 | `bench` (`--tests`) | Lists every `bench_*.py` as `owed`; never run | ask Matt; benches need Max in the foreground |
@@ -97,7 +98,8 @@ Part 1 can be green and the module still not done. Part 2 has two halves, split 
 A subagent that has not seen the session reads the helpfile's comment boxes, `docs/f-reference/f_name.md`,
 the module's spec, its README row and its `tasks.md` status line, and checks rubric R1 to R5:
 digest says what the module is for; signal-flow comments describe its role in a chain; status caveats agree
-across README, tasks and helpfile; references are real, not a stub; the doc matches the shipped state.
+across README, tasks and helpfile; references are real, not a stub, and the
+credit records agree; the doc matches the shipped state.
 The rubric is `review-rubric.md` and the procedure (cost stated first, inputs, prompt, how it is recorded)
 is `review-procedure.md`, both beside this file. The reviewer edits nothing, its verdict never ticks a task,
 and Matt decides. Record it as "reviewed offline by Claude (fresh context), <date>", never as a live look.

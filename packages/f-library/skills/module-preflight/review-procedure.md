@@ -8,13 +8,13 @@ the session that closes a module. `SKILL.md` links here (edit pending, preflight
 1. Part 1 is green: `build/py.sh build/preflight.py f_name` shows no RED (exempt and owed lines are fine).
    Review text that a failing check will change anyway is wasted.
 2. **State the run count and cost first, and wait for Matt's go:** "one reviewer run, one subagent, model
-   <m>, about <n> tokens in (five short inputs), one report out." One run per module per close. A re-review
+   <m>, about <n> tokens in (six short inputs), one report out." One run per module per close. A re-review
    after fixes is a second run and is stated again.
 
 ## What the reviewer is given
 
 A fresh subagent (Agent tool, general-purpose or a cheaper model), with no fork of the session. The prompt
-contains the rubric path, the module name and the five inputs, and nothing about how the module was built or
+contains the rubric path, the module name and the six inputs, and nothing about how the module was built or
 what the session thinks of it:
 
 | Input | How to get it |
@@ -24,13 +24,14 @@ what the session thinks of it:
 | The module's spec | `.specify/f_name/spec.md`, or `.specify/stable/f_name/spec.md` |
 | README row | the one line for `f_name` in the Patches table |
 | Status line | the module's current status line in its `tasks.md` (the header or latest status entry) |
+| Credit records | the module's lines in `package/credits.md` and its row in `docs/provenance.md` (`grep f_name`) |
 
 Prompt template:
 
 ```
 You are reviewing ONE f_ module, f_name, against /path/to/review-rubric.md. Read that file first and follow it.
 Report only: edit no file, run no command that writes. Your inputs are the paths below and nothing else;
-do not open other files. <the five inputs, as paths or pasted text>
+do not open other files. <the six inputs, as paths or pasted text>
 Return the report in the rubric's format.
 ```
 
