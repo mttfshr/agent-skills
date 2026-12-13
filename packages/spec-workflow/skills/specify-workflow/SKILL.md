@@ -103,7 +103,7 @@ What unusual or error scenarios exist?
 ### Step 6: Write the Spec
 
 **Carry sources into the spec.** Copy the `Sources` list from the idea or research notes behind
-this work, and add anything read while specifying. A technique recalled from training with
+this work, name the note itself (`Idea note: <path>`), and add anything read while specifying. A technique recalled from training with
 nothing opened is listed as "from model memory, not checked". If nothing was consulted, say so.
 Specify behavior and math, not a source's constants or code structure. If the project has its
 own format for recording sources, use it.
