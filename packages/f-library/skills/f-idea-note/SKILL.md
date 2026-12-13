@@ -86,7 +86,8 @@ The header is the only statement of a note's current state. Keep it true when th
 
 - `axes`: where the idea sits on `ideas/axes_of_investigation.md`; a lens, so leave it out when unsure.
   Any number of values, two on one axis included: source (`authored`, `derived`, `emergent`), stage
-  (`matter`, `light`, `camera`, `medium`, `display`, `percept`), form (`field`, `object`). The list
+  (`matter`, `light`, `camera`, `medium`, `display`, `percept`, or `signal` for work beside the chain), form (`field`, `object`). `n/a` marks every axis
+  without a value as not applicable (process notes, surveys, control and audio form). The list
   is `AXES` in `build/ideas_header.py`. For a module with no headed note, placements are in
   `.specify/axis_placements.toml`.
 
