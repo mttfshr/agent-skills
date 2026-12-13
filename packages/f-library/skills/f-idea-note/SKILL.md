@@ -46,6 +46,7 @@ status: <concept | research | building | built | parked | superseded | process>
 checked: <YYYY-MM-DD>
 summary: <one line, about 25 words: what it is and where it stands>
 tags: <optional, comma-separated>
+axes: <optional, comma-separated>
 ---
 
 # <Name or question>
@@ -61,7 +62,7 @@ _History: <Date>, <who>: why this came up. What was done: read offline, run, see
   checked>. Took: <idea | formula | constants | structure | code | nothing>.
 ```
 
-Only the header and `Sources` are required (`tags` is optional). Add headings the thread needs and drop the rest.
+Only the header and `Sources` are required (`tags` and `axes` are optional). Add headings the thread needs and drop the rest.
 With no outside source, write "none consulted". The line format is defined in `docs/provenance.md`,
 "Recording sources"; if the two differ, that file wins. Vsynth and Jitter Tools files count as sources.
 
@@ -82,6 +83,12 @@ The header is the only statement of a note's current state. Keep it true when th
 - `summary`: one line, plain text, no line breaks. Task IDs and open-question numbers belong in the body.
 - `tags`: most tags are assigned by the rules in `.specify/dashboard_tags.toml`. Add this line only
   for what the rules miss, using tags defined there; define a new one in that file first.
+
+- `axes`: where the idea sits on `ideas/axes_of_investigation.md`; a lens, so leave it out when unsure.
+  Any number of values, two on one axis included: source (`authored`, `derived`, `emergent`), stage
+  (`matter`, `light`, `camera`, `medium`, `display`, `percept`), form (`field`, `object`). The list
+  is `AXES` in `build/ideas_header.py`. For a module with no headed note, placements are in
+  `.specify/axis_placements.toml`.
 
 Do not add a related-notes field: naming another note's filename in the text is the link.
 
