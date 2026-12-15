@@ -1,7 +1,7 @@
 # Preflight Part 2a: how to run the fresh-context review
 
 The rubric is `review-rubric.md` (R1 to R5, ground rules, report format). This file is the procedure for
-the session that closes a module. `SKILL.md` links here (edit pending, preflight T030).
+the session that closes a module. `SKILL.md` links here.
 
 ## Before starting
 
