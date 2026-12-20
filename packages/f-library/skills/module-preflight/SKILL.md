@@ -36,7 +36,7 @@ actually finished," which that project assumes as a precondition.
 
 1. **Run Part 1 and expect no RED:** `build/py.sh build/preflight.py f_name`. A RED means not done: fix it,
    or exempt it in `tests/build/preflight_exemptions.json` with a reason and a gate ID. Never skip it.
-2. **Part 2a is a fresh-context review; Part 2b is Matt's live look.** No script passes either.
+2. **Part 2a is a fresh-context review, 2b is Matt's live look, 2c is the panel check.** No script passes any.
 3. **The helpfile's module box must be at least the module's presentation footprint.** Part 1's
    `helpfile` line checks it.
 4. **The digest says what the module is for,** from `docs/f-reference/f_name.md` and the spec, not from the
@@ -73,7 +73,7 @@ session rules say to.
 | `contracts` | No unrouted, undriven or unused params, bad attrs, default mismatch or port gaps (`tests/contracts`) | fix the wiring or the dial default; a known gap goes in `KNOWN_ISSUES` with a pointer |
 | `registration` | Listed once in the README table and the `f_modules` menu, group agrees with menu category | edit the README row or `src/f_modules/menu.py`, then `build/py.sh build/generate_menu.py` and `generate_launch.py` |
 | `readme` | A Patches row exists, at most 110 characters | edit the row, then `build/py.sh build/generate_launch.py` |
-| `doc` | `docs/f-reference/f_name.md` exists (content is Part 2a's job) | write it; it is the upstream of the helpfile |
+| `doc` | `docs/f-reference/f_name.md` exists, is not a stub, and mentions every UI control (definition name, message name, label in a table's first column, or a range); paused modules are exempt. Accuracy is Part 2a's job | write the doc or add the missing controls; it is the canonical description of the module's features and the upstream of the helpfile |
 | `helpfile` | A helpfile exists, has exactly one embed of the module, and the embed is at least the frame size | resize the embed in the helpfile (`f-helpfile` skill); a missing helpfile is the next task |
 | `content-fit` | Content sits within 1.5 px of the frame | `owed` until someone looks: content past the frame was unexplained in the 2026-11-21 measurement and is not enforced |
 | `provenance` | The doc has a `## Provenance` section, the helpfile links the doc by web address, any `licenses/*.txt` named there or in the codebox exists and is listed in `package/license.md`, and the level table in `docs/provenance.md` has a row. Presence only, no research | condense the `## Sources` notes into the section (`docs/provenance.md`, "Recording sources"); if there are none, write "no source recorded" and let Matt decide whether to trace it |
@@ -116,12 +116,25 @@ No script and no reviewer can do these. Preflight prints them as `owed` lines:
 
 ---
 
+### 2c. Panel check: the closing session (report-only, advisory)
+
+Part 1's `helpfile` and `content-fit` lines only prove the panel fits. Nothing else looks at whether it reads
+well, so do this by hand from `definition.py`, against the `vsynth-bpatcher` skill,
+`references/parameters-and-ui.md` "Widget roles and panel layout", and `ideas/ui_design_concepts.md`
+"Panel visuals" (what Matt agreed there; its "Proposed by Claude" list is not a rule).
+
+One line per panel control: role (ridden or set), widget, the rule that decides it, and whether it has a glyph.
+Then name each mismatch, including a kept dial whose name does not say what it does and has no glyph
+(`glyph_strips`). Which controls are ridden in performance is Matt's call: ask, or say it was assumed. Change
+nothing without Matt's go, and record it as "panel checked by Claude from the definition, <date>".
+
 ## When this runs
 
 - Before moving `.specify/f_name/` into `.specify/stable/f_name/`: Part 1 with no RED, 2a reviewed, 2b logged
   as owed or done. (`build/spec.md`'s lifecycle block will name this step once it is added.)
 - Before calling a module "packaging-ready" the way `f_a_ripple` and `f_a_decorrelate` were.
 - Whenever asked "is this module actually done."
+- Before moving a module to stable: 2c reported, next to 2a.
 
 Don't run this as a batch sweep across many modules expecting to clear Part 2 quickly. One module's "why"
 deserves a few real minutes, not a templated sentence filled in from its param list.
