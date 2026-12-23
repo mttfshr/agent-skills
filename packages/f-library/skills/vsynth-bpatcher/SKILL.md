@@ -38,6 +38,7 @@ Patchers are generated from `src/<module>/definition.py` by `build/build_patcher
 11. **Relaunch Max before looking at a new patcher, JS or media file.** (project-layout.md)
 12. **After changing a shipped bpatcher,** run the offline contract test and the module contract bench (ask first). (Codebox Writing Workflow)
 13. **A control signal is a texture; a video-only patch has DSP off.** Before building a scalar, envelope, clock, trigger or follower module, read `references/signal-model.md` (which texture modules already process a 1x1 control texture, what accepts a `bang`, frame-counted time, who starts DSP). Read the installed Vsynth package, not a project copy.
+14. **A script that works every frame** (`v8`; a module that keeps a list of points, lines or drops) is written as many small functions, one item per call: Max can run one big function 10 to 20 times slower for a minute or more (seen 2026-12-23). Before writing the script or its mesh, read `docs/max-reference/v8_script_speed.md` and `docs/max-reference/mesh_capture.md` in the f_ repo.
 
 ## Reference files
 
