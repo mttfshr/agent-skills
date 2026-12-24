@@ -282,6 +282,7 @@ param_effective = base_param + mod_val * mod_amount;
 - [ ] `moduleSize.js` chain present
 - [ ] `parameters` block at end of JSON — all param objects registered
 - [ ] **Optional modulation inlets:** each has its own `vs_inState`; pix `numinlets`, gen `in N`, and codebox `numinlets` all incremented together
+- [ ] **Vecfield port (in or out):** `"type": "vec"`, comment starting `vecfield:`, and a line in the `UNITS` table of `tests/contracts/test_vecfield_ports.py` saying how it handles width / height (x is a fraction of the frame width, y of the height). If it converts, write the wide-frame test that line names
 - [ ] **Dual-mode generator:** `vs_inState` on inlet 0; outlet 0 → pix in0, outlet 1 → `prepend param src_mode` → pix in0 (src_mode is system-driven, not user-facing — `prepend` is correct here, not attrui)
 - [ ] **Dual-mode generator:** `src_mode` absent from `route`, UI objects, and `parameters` block
 - [ ] **Pix object name is `#0_<prefix>_pix`** (hash-zero prefix, 2026-10-17) — Ob3D bindings are context-global; two live instances of a bare-named module collide ("name X_pix already in use. ob3d does not allow multiple bindings") and the loser's params go unset ("no attribute ... on target pix") — which shows up live as the module rendering its first texture passthrough. The shipped multi-stage modules (`#0_tm_stage_a`...) had the right form all along; single-pix definitions get it too. `param_connect` continues to target the *name text* as written in the definition.
