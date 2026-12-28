@@ -37,7 +37,11 @@ Each rule points to the numbered convention with the evidence.
 8. **Never delete another module's bench file;** report the conflict to the parent. (6, Layout)
 9. **Run the module contract bench before calling a builder change done:** the codebox
    bench cannot see the shipped patcher. It is scoped by default to the modules with
-   uncommitted changes; ask for more explicitly. (last section)
+   uncommitted changes; ask for more explicitly. (module bench section)
+10. **End every bench file with `sys.exit(run(globals()))`** (or `sys.exit(main())`). `tests/bench.sh`
+    goes by the exit status: a bare `run(globals())` exits 0, so a printed FAIL is recorded as passed
+    and the failed job data is pruned (found 2026-12-28).
+11. **Audio and message outlets need declaring:** see "Modules with audio" below.
 
 ## Conventions the harness has (verified 2026-10-17)
 
@@ -136,6 +140,20 @@ Each rule points to the numbered convention with the evidence.
   launch) are parent-owned during parallel builds: builders write the exact needed lines
   into `.specify/<module>/REGISTRATION_NOTES.md`, diff-style; the parent applies and
   regenerates (`generate_menu.py`, `generate_launch.py`) and runs the offline suites.
+
+## Modules with audio (or message outlets)
+
+The benches carry textures only, so sound is not checked by them.
+
+- **Texture outlets first, then audio or messages:** add the module to `TEXTURE_OUTLETS` in
+  `tests/contracts/bench_modules.py` with the count of leading texture outlets (`f_stylus`: 1).
+  Without it the other outlets are reported as "no frame".
+- **Audio only, no `jit.gl.pix`** (`pfft~`): the module belongs in `NOT_APPLICABLE` in
+  `tests/contracts/test_module_contracts.py`, which the module bench imports.
+- **A picture that depends on whether audio is on** (`f_attractor` is black while audio is off):
+  the module's own bench turns Max's audio off around its captures and then restores the state it
+  found. Copy `audio_off()` from `tests/modules/attractor/bench_attractor_module.py` (from commit
+  6e6861d9; merge that branch first if the helper is not there).
 
 ## The module bench is the only thing that tests the SHIPPED patcher
 
