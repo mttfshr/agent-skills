@@ -225,7 +225,7 @@ see HANDOFF.md and `.specify/f_chladni/plan.md` for the concrete example.
 
 ## header_toggle (boolean mode param in header area)
 
-For boolean mode switches that live next to the bypass toggle in the header rather than as a dial in the param grid. Introduced in `f_stipple` for the "Displace" mode toggle. Rendered as a `live.toggle` by `build_patcher.py`.
+For boolean mode switches that live next to the bypass toggle in the header rather than as a dial in the param grid. Introduced in `f_stipple` for the "Displace" mode toggle. Rendered by `build_patcher.py` as a `live.text` with a fixed name (`header_label`), lit amber when on. A module may have several; they sit right to left ending at bypass.
 
 Declared in `definition.py` with `type: "header_toggle"`. The build script positions it in the header area adjacent to bypass, wires it through `route` → `attrui` → pix in0, and registers it in the `parameters` block. In the codebox, read it as a float and threshold at 0.5:
 
@@ -257,6 +257,11 @@ Apply these when building a panel AND when evaluating one ("does this layout loo
 and name the rule any exception breaks. Soft defaults, not laws; an exception is fine when layout, readout or control type
 calls for one, but say so. Full wording and evidence: `ideas/ui_design_concepts.md` ("Rules Matt has confirmed") and
 `.specify/ui_primary_params/spec.md` in the f_ repo.
+
+**Panel order (Matt, 2026-12-28):** title bar (bypass, on/off toggles) → menu row (`menu_row`) → dial rows → number box
+rows → buttons bottom left, Gain / Mix bottom right. A choice between two named things counts as a menu. Toggles and
+buttons get their look from `build/skin.py`; do not color them by hand. The per-module moves and their list are in
+`.specify/ui_layout/` in the f_ repo; rule 4 below does not apply to that pass.
 
 1. **Role.** A **primary** param sets the character of the effect (it changes what the effect *is*, it is reached for live,
    or other params depend on it): a `live.dial`. A **secondary** param scales, tunes or is set once: a `live.numbox`
