@@ -261,7 +261,7 @@ calls for one, but say so. Full wording and evidence: `ideas/ui_design_concepts.
 **Panel order (Matt, 2026-12-28):** title bar (bypass, on/off toggles) → menu row (`menu_row`) → dial rows → number box
 rows → buttons bottom left, Gain / Mix bottom right. A choice between two named things counts as a menu. Toggles and
 buttons get their look from `build/skin.py`; do not color them by hand. If one dial or number box in a row has a glyph,
-every one in that row has one (Matt, 2026-12-28). The per-module moves and their list are in
+every one in that row has one (Matt, 2026-12-28). A menu's label sits to its left, not above it. The per-module moves and their list are in
 `.specify/ui_layout/` in the f_ repo; rule 4 below does not apply to that pass.
 
 1. **Role.** A **primary** param sets the character of the effect (it changes what the effect *is*, it is reached for live,
